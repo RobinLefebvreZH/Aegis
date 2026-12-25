@@ -1,0 +1,10 @@
+{
+  "asset": "AEGIS DEMO SHARE",
+  "max_amount": 1000,
+  "countries": ["BE", "CH"],
+  "holders": {
+    "0xd629fe69b0a3b8fce5f190f690b3e8e81179cbf9": {"name": "Holder B", "country": "CH"},
+    "0x94620cc4104bb58dc74eb3cae43f1a2f31c30a60": {"name": "Holder C", "country": "US"},
+    "0x00000000000000000000000000000000000000d1": {"name": "Holder D", "country": "BE"}
+  }
+}

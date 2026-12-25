@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="session-token" content="__TOKEN__">
+  <title>AEGIS, step by step</title>
+  <link rel="stylesheet" href="/easy.css">
+</head>
+<body>
+  <header>
+    <span class="brand">AEGIS, step by step</span>
+    <a href="/" class="switch">detailed view</a>
+  </header>
+
+  <main>
+    <p class="hello">This computer can prepare a transfer of shares. Only the small device next to it can approve one. Try to cheat it.</p>
+
+    <section class="info" aria-labelledby="why">
+      <h2 id="why">Why it matters</h2>
+      <div class="facts">
+        <div><b>Screens can lie</b><p>If a computer is compromised, it can show one transfer and prepare another. The person who clicks "confirm" has no way to notice.</p></div>
+        <div><b>The holder decides</b><p>Swiss law requires a register of ledger-based securities to give the power of disposal to the holders, not to the issuer (Art. 973d CO). Here that power is a key held in the hand.</p></div>
+        <div><b>Rules before signatures</b><p>The device refuses a receiver who is not eligible, a country that is not allowed or an amount over the limit, before anyone can approve it.</p></div>
+        <div><b>Proof afterwards</b><p>Every decision, also a refusal, leaves a signed receipt linked to the one before. Change one digit and the check fails.</p></div>
+      </div>
+    </section>
+
+    <ol class="path" aria-label="Steps">
+      <li id="dot-1" class="dot now"><span>1</span>Connect</li>
+      <li id="dot-2" class="dot"><span>2</span>Prepare</li>
+      <li id="dot-3" class="dot"><span>3</span>Decide</li>
+      <li id="dot-4" class="dot"><span>4</span>Execute</li>
+      <li id="dot-5" class="dot"><span>5</span>Audit</li>
+    </ol>
+
+    <section id="step-1" class="card blue">
+      <h2>Connect the device</h2>
+      <p class="say">Plug AEGIS in by USB and wait until its screen says "Ready". The first time, it asks you to confirm the register it will sign for.</p>
+      <button id="connect" class="big">Connect</button>
+      <p id="say-1" class="answer" role="status"></p>
+    </section>
+
+    <section id="step-2" class="card purple" hidden>
+      <h2>Prepare a transfer</h2>
+      <p class="say">You want to transfer <b>250 shares to Holder B</b>. Choose how this computer behaves.</p>
+      <div class="pick" role="radiogroup" aria-label="Computer">
+        <button class="choice on" data-attack="none" role="radio" aria-checked="true"><b>Honest</b><small>it sends what you asked for</small></button>
+        <button class="choice" data-attack="insider" role="radio" aria-checked="false"><b>Hacked: other receiver</b><small>the shares go to someone else on the list</small></button>
+        <button class="choice" data-attack="amount" role="radio" aria-checked="false"><b>Hacked: more shares</b><small>990 instead of 250</small></button>
+        <button class="choice" data-attack="stranger" role="radio" aria-checked="false"><b>Hacked: stranger</b><small>an address nobody knows</small></button>
+        <button class="choice" data-attack="after" role="radio" aria-checked="false" id="after-choice"><b>Hacked: afterwards</b><small>it waits for your approval, then swaps the receiver</small></button>
+      </div>
+      <button id="send" class="big">Send to the device</button>
+      <p id="say-2" class="answer" role="status"></p>
+    </section>
+
+    <section id="step-3" class="card orange" hidden>
+      <h2>Compare and decide</h2>
+      <p class="say">Read the screen of the device, not this one. If it shows what you asked for, hold <b>approve</b>. If not, press <b>reject</b>.</p>
+      <div class="compare">
+        <div class="screen"><b>This computer says</b><span id="claimed">250 to Holder B</span></div>
+        <div class="screen" id="real-box"><b>The device was asked to sign</b><span id="real">look at its screen</span><small id="real-address"></small></div>
+      </div>
+      <p id="say-3" class="answer" role="status"></p>
+    </section>
+
+    <section id="step-4" class="card green" hidden>
+      <h2>Execute</h2>
+      <p class="say">The computer submits the approval to the register. The register checks the signature of the device itself and refuses a transfer in which anything was changed.</p>
+      <button id="submit" class="big">Submit to the register</button>
+      <p id="say-4" class="answer" role="status"></p>
+    </section>
+
+    <section id="step-5" class="card teal" hidden>
+      <h2>Audit</h2>
+      <p class="say">An auditor reads all receipts from the device and checks every signature and the order of the chain, without trusting this computer.</p>
+      <button id="audit" class="big">Audit all receipts</button>
+      <p id="say-5" class="answer" role="status"></p>
+    </section>
+
+    <div class="again"><button id="again" class="small" hidden>Try another one</button></div>
+
+    <section class="info" aria-labelledby="uses">
+      <h2 id="uses">Where it could apply</h2>
+      <ul class="uses">
+        <li><b>Shareholders of a private company.</b> Shares issued as ledger-based securities move only when their holder approves on the device.</li>
+        <li><b>Restricted transferability.</b> The restrictions in the articles of association are checked before the signature, not after the transfer.</li>
+        <li><b>Custodians and brokers.</b> A second, independent screen for the person who releases client transfers.</li>
+        <li><b>Auditors.</b> Refusals are recorded as reliably as approvals.</li>
+      </ul>
+    </section>
+
+    <p id="mode" class="mode"></p>
+  </main>
+
+  <footer>Research prototype, not audited. Synthetic data and test network only. Legal texts in full: docs/LEGAL_BASIS.md.</footer>
+  <script src="/easy.js" type="module"></script>
+</body>
+</html>

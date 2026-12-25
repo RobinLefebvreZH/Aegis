@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="session-token" content="__TOKEN__">
+  <title>AEGIS Pilot</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <span class="name">AEGIS Pilot</span>
+    <nav><a href="/easy">simple view</a><a href="#device">device</a><a href="#transfer">transfer</a><a href="#register">register</a><a href="#auditor">auditor</a></nav>
+  </header>
+
+  <main>
+    <p class="lead">A computer can prepare a transfer of ledger-based securities, but it should not be able to authorise one. <span class="q">AEGIS shows the transfer on its own screen, checks it against its own rules and signs only after a key is held. The register accepts nothing else.</span></p>
+    <p class="sub">Art. 973d ff. CO · Art. 685a CO · EIP-712 · ECDSA on secp256k1 · Sepolia test network · synthetic data only · not audited</p>
+
+    <section id="device">
+      <h2>Device</h2>
+      <p class="quiet">Compare the address with the one on the screen of the device. Pairing binds the device to one register and is confirmed on the device.</p>
+      <div class="line"><button id="connect">connect</button><button id="pair" hidden>pair with the register</button><button id="trust" class="danger" hidden>accept this other device</button></div>
+      <dl id="device-info" class="figures" hidden></dl>
+      <p id="device-status" class="status" role="status"></p>
+    </section>
+
+    <section id="transfer">
+      <h2>Transfer</h2>
+      <p class="quiet">Choose an attack to see what a compromised computer can do. The form keeps showing what you typed; only the device shows what it is asked to sign.</p>
+      <form id="transfer-form">
+        <label>Receiver<select name="to"></select></label>
+        <label>Shares<input name="amount" value="250" inputmode="numeric"></label>
+        <label class="row">Computer<select name="attack"></select></label>
+        <div class="row line"><button type="submit">send to the device</button></div>
+      </form>
+      <p id="transfer-status" class="status" role="status"></p>
+      <table id="transfer-table" hidden>
+        <thead><tr><th>Receipt</th><th>You asked for</th><th>The device decided on</th><th>Decision</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="register">
+      <h2>Register</h2>
+      <p id="register-note" class="quiet"></p>
+      <table id="balance-table" hidden>
+        <thead><tr><th>Holder</th><th>Address</th><th>Shares</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="register-status" class="status" role="status"></p>
+    </section>
+
+    <section id="auditor">
+      <h2>Auditor</h2>
+      <p class="quiet">Reads every receipt from the device and checks its signature, its place in the chain and, where a transfer was submitted, its execution on the register.</p>
+      <div class="line"><button id="audit">audit all receipts</button><button id="save">save the receipts</button></div>
+      <table id="audit-table" hidden>
+        <thead><tr><th>Receipt</th><th>Transfer</th><th>Decision</th><th>Reason</th><th>Register</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="auditor-status" class="status" role="status"></p>
+    </section>
+  </main>
+
+  <footer>Art. 14, 685a, 685b, 686, 973d, 973e, 973f, 973h and 973i CO in full, in German and French: docs/LEGAL_BASIS.md.</footer>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

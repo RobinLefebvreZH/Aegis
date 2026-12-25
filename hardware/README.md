@@ -12,4 +12,4 @@ For a Pico 2, an ESP32 and a 2.8" touch screen. 67 x 112 x 22.6 mm.
 
 ## desktop/
 
-An earlier, larger case for an Arduino UNO Q, Pi Zero and Pico 2, closed with 5 x 2 mm magnets. Only the STL files are included. The firmware in this repository does not run on that combination.
+An earlier, larger case for an Arduino UNO Q, Pi Zero and Pico 2, closed with 5 x 2 mm magnets. Only the STL files are included. The firmware in this repository does not run on that combination. Kept as a record of the design process.

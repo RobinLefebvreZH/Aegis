@@ -1,0 +1,25 @@
+{
+  "name": "aegis",
+  "version": "0.2.0",
+  "description": "Physical approval of transfers of ledger-based securities, on a separate device (Art. 973d ff. CO).",
+  "license": "Apache-2.0",
+  "author": "Robin Lefebvre (https://github.com/RobinLefebvreZH)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RobinLefebvreZH/Aegis.git"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js test/js/*.test.js",
+    "test:firmware": "python3 -m unittest test/firmware/test_firmware.py",
+    "test:e2e": "node --test test/e2e/*.test.js",
+    "ui": "node --env-file-if-exists=.env app/start.js",
+    "address": "node --env-file-if-exists=.env app/address.js",
+    "verify": "node app/verify.js",
+    "simulator": "python3 firmware/simulator.py"
+  }
+}

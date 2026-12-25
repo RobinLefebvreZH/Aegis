@@ -1,0 +1,27 @@
+partdown 2
+part "Approve key" {
+  material "PETG"
+  color "#363a40"
+  made by print(walls: 3, infill: 100, layer: 0.12)
+  or made by machine then coat, material "6061-T6"
+  or made by injection_mold, material "ABS"
+
+  param width: length = 22 "Width"
+  param height: length = 11.4 "Height"
+  param reach: length = 5.1 "Stem, below the front"
+
+  sketch plan on xy(-0.9) { outline = rect(width, height, corner: 1.5) }
+  cap = extrude(plan, 2.1)
+  // A lip behind the front keeps the key from falling out
+  sketch lip_plan on xy(-0.1) { outline = rect(width + 1.6, height + 1, corner: 4) }
+  lip = extrude(lip_plan, 0.9, down: true)
+  // Presses the switch, which stands off centre, clear of the screen board
+  sketch stem_plan on xy(-0.5) { stem = circle(d: 6, center: [0, -2.3]) }
+  stem = extrude(stem_plan, reach - 0.5, down: true)
+  soft_edge = chamfer(edges(cap.top, cap.sides), 0.4)
+  // A short groove, so approve is found by touch
+  sketch mark_plan on cap.top { mark = slot(from: [-3, 0], to: [3, 0], width: 1) }
+  mark = cut(mark_plan, depth: 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(cap.top, at: [0, 4])
+}

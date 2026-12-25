@@ -1,0 +1,22 @@
+partdown 2
+part "ESP32 radio board" {
+  // rough: 30-pin board size, common but not measured. Pins trimmed to 1.5 mm
+  bought
+  designation "ESP32 WROOM-32 board, 30-pin, 51.5 x 28.5 mm, pins trimmed"
+  material "FR4" (density: 0.00185 g/mm3)
+  color "#23272e"
+  sketch board_plan on xy { outline = rect(28.5, 51.5, corner: 1) }
+  board = extrude(board_plan, 1.6)
+  sketch module_plan on xy(1.5) { module = rect(18, 25.5, center: [0, 13]) }
+  module = extrude(module_plan, 0.9)
+  sketch can_plan on xy(2.3) { can = rect(16, 18, center: [0, 10]) }
+  can = extrude(can_plan, 2.5)
+  sketch usb_plan on xy(1.5) { usb = rect(7.6, 5.6, center: [0, -23.3]) }
+  usb = extrude(usb_plan, 2.7)
+  sketch pin_plan on xy(0.1) { pins = repeat(circle(d: 1.2), at: row(from: [-12.7, -17.78], to: [-12.7, 17.78], count: 15)) + repeat(circle(d: 1.2), at: row(from: [12.7, -17.78], to: [12.7, 17.78], count: 15)) }
+  pins = extrude(pin_plan, 1.6, down: true)
+  color can "#c9ccd1"
+  color usb "#c9ccd1"
+  color pins "#d9b23c"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,30 @@
+partdown 2
+part "Touch screen board" {
+  // rough: 55 x 86 board, 48 x 65 glass and 9 total are the owner's measurements. Where the glass, card slot and holes sit is a guess
+  bought
+  designation "2.8 inch TFT SPI 240x320 V1.2 touch board, pins trimmed to 3 mm"
+  material "Glass and circuit board" (density: 0.0021 g/mm3)
+  color "#17181b"
+  param width: length = 55 "Board width"
+  param long: length = 86 "Board length"
+  param glass_up: length = 4 "Glass above the board"
+  sketch board_plan on xy { outline = rect(width, long) - repeat(circle(d: 3.2), at: grid(center: [0, 0], count: [2, 2], step: [44, 76])) }
+  board = extrude(board_plan, 1.6)
+  sketch glass_plan on xy(1.5) { outline = rect(48, 65) }
+  glass = extrude(glass_plan, glass_up + 0.1)
+  sketch card_plan on xy(0.1) { slot_box = rect(15, 26, center: [0, 24]) }
+  card_slot = extrude(card_plan, 3.1, down: true)
+  // The 14-pin row is at the key end, over the wire space
+  sketch pin_plan on xy(0.1) { pins = repeat(circle(d: 1.2), at: row(from: [-16.51, -40.5], to: [16.51, -40.5], count: 14)) }
+  pins = extrude(pin_plan, 3.1, down: true)
+  sketch bump_plan on xy(1.5) { bumps = repeat(circle(d: 1.7), at: row(from: [-16.51, -40.5], to: [16.51, -40.5], count: 14)) }
+  bumps = extrude(bump_plan, 1.1)
+  sketch picture_plan on glass.top { picture = rect(43.2, 57.6) }
+  picture = cut(picture_plan, depth: 0.05)
+  color board "#a3312c"
+  color picture "#2b3a45"
+  color card_slot "#c9ccd1"
+  color pins "#d9b23c"
+  color bumps "#c9ccd1"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

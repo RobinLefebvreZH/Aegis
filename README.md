@@ -103,6 +103,26 @@ Raspberry Pi Pico 2, 2.8 inch SPI screen (ILI9341) and two push buttons, wired a
 
 To check a saved file of receipts without the device: `npm run verify -- aegis_receipts_v2.jsonl <public key>`.
 
+### Results of the pilot
+
+Run on 26 December 2026 with a real Pico 2, screen and keys, and with [AegisRegister on Sepolia](https://sepolia.etherscan.io/address/0x3B30B9608Ee39299F448EBfbbE948361b8712c07). Each line is a signed receipt of the device; receipts 1 to 8 were made before the register was deployed.
+
+| Receipt | The computer | Decision on the device | Outcome |
+|---|---|---|---|
+| 1 | honest | approved | signed |
+| 2 | other receiver | **approved** | the changed transfer was signed |
+| 3 | 990 instead of 250 | **approved** | the changed transfer was signed |
+| 4 | unknown receiver | blocked by the rules | nothing signed for the register |
+| 5 | honest | rejected | nothing signed for the register |
+| 6 | other receiver | rejected | nothing signed for the register |
+| 7 | 990 instead of 250 | rejected | nothing signed for the register |
+| 8 | unknown receiver | blocked by the rules | nothing signed for the register |
+| 9 | honest, on Sepolia | approved | [executed](https://sepolia.etherscan.io/tx/0x22c1f6bd9da4c976a66c9f7c2113478aafa1cb98bc578e5e02bcaf14184e2cea): 750 shares left on the device, 250 with Holder B |
+| 10 | receiver swapped after the approval | approved | not executed; the interface could not read the reason (corrected since) |
+| 11 | receiver swapped after the approval | approved | refused by the register: the signature does not match |
+
+Receipts 2 and 3 show the main limit: the device displayed the changed transfer, and it was approved all the same. The refusal of receipt 11 came when the node simulated the transaction before sending it, so there is no failed transaction to look up.
+
 ### Sepolia
 
 Needs [Foundry](https://getfoundry.sh/) and one keystore with a little Sepolia ETH, which becomes the issuer. The pilot reuses that of the other projects.
@@ -145,7 +165,7 @@ Copy `.env.example` to `.env` only for Sepolia. `.env` is ignored by git and mus
 - **Missing receipts at the end cannot be detected from a file alone.** Compare the number with the device.
 - **The balance is not shown.** The device cannot verify what the computer says about the register, so it shows nothing about it.
 - **Public metadata.** Holdings and transfers on Sepolia are public.
-- **Tested in simulation.** Wiring, screen, touch and keys were tested on the real boards. The firmware of this version, its speed and the Sepolia run on real hardware are still to be confirmed ([docs/PILOT.md](docs/PILOT.md)).
+- **One device, one day, one person.** The runs above show that the parts work together, not how reliable they are or how people behave.
 
 ## Legal basis
 

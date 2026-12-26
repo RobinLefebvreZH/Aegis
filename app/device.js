@@ -3,7 +3,7 @@
 // as a file after `stty` has set it to raw mode. One question at a time.
 
 import { execFile } from 'node:child_process';
-import { constants, open, read, readdirSync, write } from 'node:fs';
+import { close, constants, existsSync, open, read, readdirSync, write } from 'node:fs';
 import { promisify } from 'node:util';
 
 const run = promisify(execFile);
@@ -29,19 +29,22 @@ export class Device {
     const path = this.#path ?? findPort();
     const fd = await openFile(path, constants.O_RDWR | constants.O_NOCTTY)
       .catch((err) => { throw new Error(err.code === 'EBUSY' ? 'The port is busy: close Thonny and try again.' : `Cannot open ${path}: ${err.code}`); });
-    await run('stty', [process.platform === 'darwin' ? '-f' : '-F', path, 'raw', '-echo']);
+    await run('stty', [process.platform === 'darwin' ? '-f' : '-F', path, 'raw', '-echo', 'min', '0', 'time', '2']);
     this.#fd = fd;
     this.#rest = '';
     this.#lines = [];
-    this.#read(fd);
+    this.#read(fd, path);
   }
 
-  #read(fd) {
+  // A read returns after 0.2 s without data (`min 0 time 2`). A read without end would keep the
+  // program from stopping on macOS.
+  #read(fd, path) {
     const chunk = Buffer.alloc(4096);
     read(fd, chunk, 0, chunk.length, null, (err, n) => {
       if (this.#fd !== fd) return;
-      if (err || !n) {
+      if (err || (!n && !existsSync(path))) {
         this.#fd = null; // unplugged: the next question connects again
+        close(fd, () => {});
         this.#waiting?.(null);
         return;
       }
@@ -53,7 +56,7 @@ export class Device {
         if (msg && typeof msg === 'object' && typeof msg.t === 'string') this.#lines.push(msg);
       }
       if (this.#lines.length) this.#waiting?.(this.#lines.shift());
-      this.#read(fd);
+      this.#read(fd, path);
     });
   }
 

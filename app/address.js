@@ -4,7 +4,7 @@ import { Device } from './device.js';
 
 try {
   const { address } = await new Device().hello();
-  // Exit only once the address is written: a read of the serial port is still pending.
+  // Exit only once the address is written.
   process.stdout.write(`${address}\n`, () => process.exit(0));
 } catch (err) {
   console.error(err.message);

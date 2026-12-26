@@ -8,8 +8,10 @@ The goal is a working proof of concept that shows whether a separate device impr
 - Done: firmware with rules, physical decision, EIP-712 approval and signed receipts; tested with simulated hardware.
 - Done: register that moves a holding only with the device's signature; tested on a local chain.
 - Done: interface with a simulated attack on the computer; end-to-end test of all parts.
-- To do: run this firmware on the real Pico 2 and measure the time from the approval to the receipt.
-- To do: deploy `AegisRegister` on Sepolia, verify its source, execute one honest transfer and the four attacks.
+- Done: the firmware on a real Pico 2, with an honest transfer and the attacks ([README](../README.md#results-of-the-pilot)).
+- Done: `AegisRegister` on Sepolia, one honest transfer executed, one transfer changed after the approval refused.
+- To do: verify the source of `AegisRegister` on Etherscan.
+- To do: measure the time from the approval to the receipt.
 - To do: photographs of the setup and of the screen during each run.
 - To do: corrected case ([hardware/README.md](../hardware/README.md)).
 

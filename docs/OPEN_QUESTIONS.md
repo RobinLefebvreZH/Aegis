@@ -15,10 +15,10 @@ This list is meant to be read before each milestone. Items are removed only when
 
 ## Technical
 
-- Time to sign on the real Pico 2, in plain Python. Measured in simulation only.
+- Time to sign on the real Pico 2, in plain Python. Not measured yet.
 - Secure element: only chips that support secp256k1 fit the register. This has to be confirmed in the data sheet of the exact variant before one is bought. None is connected yet.
 - Signed boot and one-time memory of the RP2350 need firmware in C or Rust instead of MicroPython.
-- What does a person really compare on a small screen? The tests show the correct data, not that anyone reads it.
+- What does a person really compare on a small screen? In the first round of the pilot, two changed transfers were approved although the device displayed them correctly.
 - The device trusts its own list of names. Who maintains it, and how is a change approved?
 
 ## Common to all projects

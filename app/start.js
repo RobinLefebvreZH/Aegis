@@ -56,13 +56,16 @@ if (env.SEPOLIA_RPC_URL && env.ISSUER_ACCOUNT && d?.contracts?.aegisRegister) {
 } else {
   console.log('Sepolia is off (see README): requests, approvals and receipts work with the device alone.');
 }
-// Exit even while a read of the serial port is pending.
 for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => process.exit(0));
 
 const { holders } = JSON.parse(readFileSync(join(ROOT, 'firmware', 'aegis_rules.json'), 'utf8'));
 const service = new AegisService({ device: new Device(), store: new Store(defaultStateDir()), holders, chain });
 const app = createApp({ service });
-const port = await app.listen(Number(env.UI_PORT || 8793));
+const port = await app.listen(Number(env.UI_PORT || 8793)).catch((err) => {
+  if (err.code === 'EADDRINUSE') console.error(`Port ${err.port} is in use: AEGIS already runs in another window. Stop it there with Ctrl+C.`);
+  else console.error(err.message);
+  process.exit(1);
+});
 console.log(`\nAEGIS pilot running on http://127.0.0.1:${port}   (simple view: http://127.0.0.1:${port}/easy)`);
 console.log(chain ? `Register on Sepolia: ${chain.contract}` : 'No transactions.');
 console.log('Synthetic data only. Press Ctrl+C to stop.\n');

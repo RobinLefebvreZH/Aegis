@@ -88,7 +88,8 @@ export function createApp({ service, explorer = 'https://sepolia.etherscan.io', 
   return {
     token,
     listen(port = 8793) {
-      return new Promise((resolve) => {
+      return new Promise((resolve, reject) => {
+        server.once('error', reject);
         server.listen(port, '127.0.0.1', () => {
           const actual = server.address().port;
           hosts = [`127.0.0.1:${actual}`, `localhost:${actual}`];

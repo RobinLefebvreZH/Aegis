@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { castError, priorityFee } from '../../app/cast.js';
+import { refusal } from '../../app/service.js';
 
 test('cast errors show the real cause, not a trailing warning, and never the RPC URL', () => {
   const url = 'https://eth-sepolia.g.alchemy.com/v2/SECRET-KEY';
@@ -19,6 +20,14 @@ test('cast errors found only on stdout, timeouts and exit codes are reported, ne
   assert.ok(!fromStdout.includes('SECRET-KEY'));
   assert.equal(castError('', url, { killed: true, signal: 'SIGTERM', timeoutMs: 180000 }), 'cast did not finish within 180 s and was stopped');
   assert.equal(castError('', url, { code: 2 }), 'cast exited with code 2 without an error message');
+});
+
+test('errors that newer versions of cast report as JSON are read too', () => {
+  const url = 'https://eth-sepolia.g.alchemy.com/v2/SECRET-KEY';
+  const stdout = JSON.stringify({ success: false, errors: [{ message: `Failed to estimate gas: ${url}: execution reverted: custom error 0x1f3e0de8` }] });
+  const msg = castError('', url, { stdout, code: 1 });
+  assert.ok(!msg.includes('SECRET-KEY'));
+  assert.equal(refusal(msg), 'Refused by the register: the signature does not match this transfer.');
 });
 
 test('every transaction carries a minimum priority fee, overridable', () => {

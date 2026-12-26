@@ -9,16 +9,23 @@ import { promisify } from 'node:util';
 const exec = promisify(execFile);
 const ADDRESS = /^0x[0-9a-fA-F]{40}$/;
 
+function jsonError(stdout) {
+  try {
+    const { errors } = JSON.parse(stdout);
+    return errors?.[0]?.message ? `Error: ${errors[0].message}` : undefined;
+  } catch { return undefined; }
+}
+
 // The most useful line of cast's error output: Foundry may print warnings (for example about
 // .env) after the actual error, so lines starting with "Warning" are skipped. If stderr holds no
-// error, stdout is searched too, and failing that the exit code, signal or timeout is reported,
+// error, stdout is searched too (newer versions of cast answer --json there, errors included), and failing that the exit code, signal or timeout is reported,
 // so that the interface never shows a bare "cast failed". The RPC URL, which contains an API key,
 // is removed from everything returned.
 export function castError(stderr, rpcUrl, { stdout = '', code, signal, killed, timeoutMs } = {}) {
   const lines = (text) => String(text || '').split('\n').map((l) => l.trim()).filter(Boolean);
   const err = lines(stderr);
   const out = lines(stdout);
-  let pick = err.find((l) => /^error/i.test(l)) ?? out.find((l) => /^error/i.test(l))
+  let pick = err.find((l) => /^error/i.test(l)) ?? out.find((l) => /^error/i.test(l)) ?? jsonError(stdout)
     ?? err.filter((l) => !/^warning/i.test(l)).pop();
   if (!pick) {
     if (killed || signal) pick = timeoutMs ? `cast did not finish within ${timeoutMs / 1000} s and was stopped` : `cast was stopped (${signal ?? 'killed'})`;

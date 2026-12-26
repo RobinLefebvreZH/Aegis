@@ -11,6 +11,9 @@ Only primary or highly reputable sources are used: official legal portals, stand
 | Raspberry Pi, RP2350 product page | Chip of the Pico 2: optional signed boot, protected one-time memory | [https://raspberrypi.com/products/rp2350](https://raspberrypi.com/products/rp2350) |
 | Raspberry Pi, Understanding RP2350's security features | White paper on these features | [https://pip-assets.raspberrypi.com/](https://pip-assets.raspberrypi.com/categories/1260-security/documents/RP-009377-WP-1-Understanding%20RP2350_s%20security%20features.pdf) |
 | Keysight, RP2350 hardware attacks | Published attacks on these features | [https://www.keysight.com/](https://www.keysight.com/blogs/en/tech/nwvs/2025/03/26/security-highlight-rp2350-hardware-attacks) |
+| CMTA, Standard for the tokenization of shares | What happens when a key is lost | [https://cmta.ch/standards/](https://cmta.ch/standards/standard-for-the-tokenization-of-shares-of-swiss-corporations-using-the-distributed-ledger-technology) |
+| ATF 146 III 326 | Who bears the loss from fraudulent orders to a bank | [https://servat.unibe.ch/dfr/bge/c3146326.html](https://servat.unibe.ch/dfr/bge/c3146326.html) |
+| FINMA, Communication 01/2026 | Risks of holding crypto-based assets, private keys | [https://www.finma.ch/](https://www.finma.ch/en/news/2026/01/20260112-mm-am-01-26/) |
 | MicroPython for the Pico 2 | Runtime of the firmware. MIT | [https://micropython.org/download/RPI_PICO2/](https://micropython.org/download/RPI_PICO2/) |
 | Node.js crypto module | ECDSA and SHA-256 for checking receipts, backed by OpenSSL | [https://nodejs.org/api/crypto.html](https://nodejs.org/api/crypto.html) |
 | forge-std v1.17.0 and Foundry | Contract tests, deployment script and `cast`, which signs with encrypted keystores. MIT or Apache-2.0 | [https://github.com/foundry-rs/forge-std](https://github.com/foundry-rs/forge-std) |

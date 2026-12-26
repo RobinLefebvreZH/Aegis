@@ -11,8 +11,9 @@ The goal is a working proof of concept that shows whether a separate device impr
 - Done: the firmware on a real Pico 2, with an honest transfer and the attacks ([README](../README.md#results-of-the-pilot)).
 - Done: `AegisRegister` on Sepolia, one honest transfer executed, one transfer changed after the approval refused.
 - Done: source code of `AegisRegister` verified on Etherscan.
-- To do: measure the time from the approval to the receipt.
-- To do: photographs of the setup and of the screen during each run.
+- Done: time to sign measured by the device: 1.5 s for an approval, 0.6 s for a blocked request.
+- Done: photographs of the setup and of the attacks, and the 23 receipts ([docs/pilot](pilot)).
+- Done: working paper ([docs/paper](paper)).
 - To do: corrected case ([hardware/README.md](../hardware/README.md)).
 
 **Gate 1:** all tests green in CI, the run on real hardware and Sepolia recorded with transaction hashes, then the working paper, with the wiring map and the photographs.

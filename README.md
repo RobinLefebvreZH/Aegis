@@ -4,9 +4,9 @@ Physical approval of transfers of ledger-based securities, on a device the compu
 
 > **Status:** research prototype. Not audited. Synthetic data and test networks only. Nothing in this repository is legal, tax or investment advice.
 
-![Screens of the device](docs/screens.png)
+![The computer says Holder B, the device shows Holder D](docs/pilot/receiver_changed.jpg)
 
-*Screens of the firmware, rendered in simulation: ready, pairing, review, approved, blocked.*
+*A hacked computer claims the shares go to Holder B. The device shows whom it was really asked to sign for.*
 
 ## Why this exists
 
@@ -16,7 +16,7 @@ AEGIS is a small separate device with its own screen and two keys. The shares si
 
 ## Goal
 
-A working proof of concept on Ethereum Sepolia with real hardware, then hardening of the device. See [docs/PILOT.md](docs/PILOT.md). A working paper follows once the runs on real hardware and Sepolia are complete.
+A working proof of concept on Ethereum Sepolia with real hardware, then hardening of the device. See [docs/PILOT.md](docs/PILOT.md). The working paper *The Holder's Own Screen* is in [docs/paper](docs/paper/AEGIS_Paper.pdf).
 
 ## What is in this repository
 
@@ -105,23 +105,23 @@ To check a saved file of receipts without the device: `npm run verify -- aegis_r
 
 ### Results of the pilot
 
-Run on 26 December 2026 with a real Pico 2, screen and keys, and with [AegisRegister on Sepolia](https://sepolia.etherscan.io/address/0x3B30B9608Ee39299F448EBfbbE948361b8712c07). Each line is a signed receipt of the device; receipts 1 to 8 were made before the register was deployed.
+Run on 26 December 2026 with a real Pico 2, screen and keys, and with [AegisRegister on Sepolia](https://sepolia.etherscan.io/address/0x3B30B9608Ee39299F448EBfbbE948361b8712c07). All 23 requests of the day, nothing left out; the first eight were made before the register was deployed.
 
-| Receipt | The computer | Decision on the device | Outcome |
+| The computer | Requests | Decision on the device | Outcome |
 |---|---|---|---|
-| 1 | honest | approved | signed |
-| 2 | other receiver | **approved** | the changed transfer was signed |
-| 3 | 990 instead of 250 | **approved** | the changed transfer was signed |
-| 4 | unknown receiver | blocked by the rules | nothing signed for the register |
-| 5 | honest | rejected | nothing signed for the register |
-| 6 | other receiver | rejected | nothing signed for the register |
-| 7 | 990 instead of 250 | rejected | nothing signed for the register |
-| 8 | unknown receiver | blocked by the rules | nothing signed for the register |
-| 9 | honest, on Sepolia | approved | [executed](https://sepolia.etherscan.io/tx/0x22c1f6bd9da4c976a66c9f7c2113478aafa1cb98bc578e5e02bcaf14184e2cea): 750 shares left on the device, 250 with Holder B |
-| 10 | receiver swapped after the approval | approved | not executed; the interface could not read the reason (corrected since) |
-| 11 | receiver swapped after the approval | approved | refused by the register: the signature does not match |
+| honest | 10 | 4 approved, 5 rejected, 1 expired | 3 executed on Sepolia, 1 approved before the deployment |
+| other receiver | 3 | **1 approved**, 2 rejected | 1 changed transfer signed, before the deployment |
+| 990 instead of 250 | 3 | **1 approved**, 2 rejected | 1 changed transfer signed, before the deployment |
+| unknown receiver | 3 | 3 blocked by the rules | nobody could approve them |
+| receiver swapped after the approval | 4 | 3 approved, 1 rejected | 3 submitted, none executed |
 
-Receipts 2 and 3 show the main limit: the device displayed the changed transfer, and it was approved all the same. The refusal of receipt 11 came when the node simulated the transaction before sending it, so there is no failed transaction to look up.
+The two approved attacks show the main limit: the device displayed the changed transfer, and it was approved all the same. Executed transfers: [first](https://sepolia.etherscan.io/tx/0x22c1f6bd9da4c976a66c9f7c2113478aafa1cb98bc578e5e02bcaf14184e2cea), [second](https://sepolia.etherscan.io/tx/0xd36d682448ecf77fc198b9896d03955a047997689c49e1d2b8a72020885c09ad), [third](https://sepolia.etherscan.io/tx/0xff8730996168226ab5f42b9c3a2da668005a96641858a4d6a0acab24786547c9). A refusal comes when the node simulates the transaction before sending it, so there is no failed transaction to look up. From decision to finished receipt, the device needed 1.5 s for an approval and 0.6 s for a blocked request.
+
+Check all 23 receipts yourself, without the device:
+
+```bash
+npm run verify -- docs/pilot/receipts.jsonl 026c77101698f3ab8548cc0e4ccd140ba6ca50f7c636793780b50b1534391c70de
+```
 
 ### Sepolia
 
@@ -184,6 +184,7 @@ Every provision below is reproduced **in full, in French and German**, with link
 
 ## Documentation
 
+- [Working paper](docs/paper/AEGIS_Paper.pdf): the legal and technical analysis, with the pilot
 - [Architecture](docs/ARCHITECTURE.md): components, messages, what is trusted
 - [Threat model](docs/THREAT_MODEL.md): attacks, measures and what remains
 - [Wiring](docs/DEVICE_WIRING.md): the real boards, pin by pin
@@ -194,7 +195,7 @@ Every provision below is reproduced **in full, in French and German**, with link
 
 ## Licence and attribution
 
-Code, documentation and hardware files are licensed under the [Apache License 2.0](LICENSE). Keep the [NOTICE](NOTICE) file and credit the author in any copy or derivative work. [TERMS.md](TERMS.md) sets out the attribution rules, Swiss law and the jurisdiction of the courts of Zurich. Contact: robin.lefebvre.zh@gmail.com. Third-party components keep their own licences ([docs/SOURCES.md](docs/SOURCES.md)).
+Code, documentation and hardware files are licensed under the [Apache License 2.0](LICENSE); the working paper under [CC BY-ND 4.0](docs/paper/LICENSE.md). Keep the [NOTICE](NOTICE) file and credit the author in any copy or derivative work. [TERMS.md](TERMS.md) sets out the attribution rules, Swiss law and the jurisdiction of the courts of Zurich. Contact: robin.lefebvre.zh@gmail.com. Third-party components keep their own licences ([docs/SOURCES.md](docs/SOURCES.md)).
 
 ## Author
 

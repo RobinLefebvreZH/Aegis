@@ -1,5 +1,5 @@
 // Simple view: one screen at a time, like the device. Same API and safeguards as the detailed view.
-// Values are rendered as text only. Keys: the number of a choice, or Enter for the green button.
+// Values are rendered as text only. Keys: the number of a choice (its position, so that AZERTY works too), or Enter for the green button.
 
 const TOKEN = document.querySelector('meta[name="session-token"]').content;
 const HOLDER_B = '0xd629fe69b0a3b8fce5f190f690b3e8e81179cbf9';
@@ -116,7 +116,7 @@ async function audit() {
 document.addEventListener('keydown', (e) => {
   if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || document.activeElement?.closest('a, button')) return;
   const keys = [...$('keys').children];
-  const b = e.key === 'Enter' ? keys.find((k) => k.className === 'go') : keys.find((k) => k.querySelector('i')?.textContent === e.key);
+  const b = e.key === 'Enter' ? keys.find((k) => k.className === 'go') : keys.find((k) => k.querySelector('i')?.textContent === e.code.replace(/^(Digit|Numpad)/, ''));
   b?.click();
 });
 

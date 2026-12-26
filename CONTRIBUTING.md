@@ -7,6 +7,6 @@ Thank you for your interest. Contributions are welcome, provided they keep the p
 3. **Quote the law in full.** If a change relies on a new legal provision, add its French and German official text to `docs/LEGAL_BASIS.md`, with the link.
 4. **No personal data, no secrets.** Tests use synthetic data only. Keys and credentials never enter the repository.
 5. **Keep it lean.** No feature without a stated need. Prefer audited libraries to new code, and the Node.js standard library to new dependencies.
-6. **Style.** Plain, precise English. No em dashes. Any user interface stays sober and simple, set in Helvetica, with no feature that is not needed.
+6. **Style.** Plain, precise English. No em dashes. Any user interface stays sober and simple, set in Helvetica, with no feature that is not needed. The simple view copies the screen of the device instead.
 
 By contributing, you agree that your contribution is licensed under the Apache License 2.0, like the rest of the project.

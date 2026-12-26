@@ -29,7 +29,7 @@ One JSON object per line, at most 1,024 characters from the computer.
 |---|---|
 | `{"t":"hello"}` | address, public key, number of receipts, hash of the rules, pairing |
 | `{"t":"pair","chain":11155111,"contract":"0x..."}` | `ok`, after a decision on the device |
-| `{"t":"request","id":"R-1","to":"0x...","amount":250,"nonce":0,"deadline":1798245000}` | the signed receipt, after a decision on the device |
+| `{"t":"request","id":"R-1","to":"0x...","amount":250,"nonce":0,"deadline":1798245000}` | the signed receipt, after a decision on the device, and the time it took to sign |
 | `{"t":"receipts"}` | every receipt, then their number |
 
 There is no message to sign free text or a bare hash, to change the rules or to read the key.

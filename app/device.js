@@ -94,7 +94,9 @@ export class Device {
   }
 
   async request(req) {
-    return (await this.ask({ t: 'request', ...req }, (m) => m.t === 'result' && m.id === req.id, 100_000)).at(-1).receipt;
+    const { receipt, ms } = (await this.ask({ t: 'request', ...req }, (m) => m.t === 'result' && m.id === req.id, 100_000)).at(-1);
+    this.signingMs = ms; // from the decision to the finished receipt, measured by the device, not signed
+    return receipt;
   }
 
   async receipts() {

@@ -248,7 +248,7 @@ def show_transfer(req, rules):
     show_address(req["to"], 114, d.WHITE)
     d.row(146, "From", "This device")
     d.row(170, "Asset", rules.asset[:20])
-    d.row(194, "Until, UTC", utc(req["deadline"]))
+    d.row(194, "Until UTC", utc(req["deadline"]))
     d.row(218, "Transfer no.", str(req["nonce"]))
 
 
@@ -314,6 +314,7 @@ class Aegis:
             c = {"APPROVED": d.GREEN, "REJECTED": d.RED, "EXPIRED": d.PANEL}[decision]
             reason = {"APPROVED": "Approved by hand", "REJECTED": "Rejected by hand",
                       "EXPIRED": "No decision in time"}[decision]
+        started = ticks_ms()
         d.header("SIGNING", d.PANEL)
         d.center("Writing receipt", 150, d.WHITE)
         d.show()
@@ -328,7 +329,7 @@ class Aegis:
         for k in ("id", "to", "amount", "nonce", "deadline"):
             rec[k] = req[k]
         rec = self.log.write(rec)
-        send({"t": "result", "id": req["id"], "receipt": rec})
+        send({"t": "result", "id": req["id"], "receipt": rec, "ms": ticks_diff(ticks_ms(), started)})
         d.header(decision, c)
         show_transfer(req, self.rules)
         d.center(reason, 254, d.WHITE)

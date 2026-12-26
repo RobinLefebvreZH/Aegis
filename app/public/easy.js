@@ -84,6 +84,7 @@ async function send(attack) {
   show(r.decision, approved ? 'green' : r.decision === 'EXPIRED' ? '' : 'red', [
     el('div', 'two', panel('YOU ASKED', '250', 'to Holder B'), panel('DEVICE SHOWED', String(r.signed.amount), `to ${r.signed.name}`)),
     line(...verdict), row('Reason', r.reason), row('Signed receipt no.', String(r.seq)),
+    ...(r.ms >= 0 ? [row('Time to sign', `${(r.ms / 1000).toFixed(1)} s`)] : []),
   ], approved && !changed && register ? [['SUBMIT TO REGISTER', () => submit(r.id, attack), 'go']] : after());
 }
 

@@ -108,7 +108,7 @@ export class AegisService {
     if (receipt.to !== intended.to) differs.push(`receiver: you chose ${this.#name(intended.to)}, the device was asked for ${this.#name(receipt.to)}`);
     if (receipt.amount !== intended.amount) differs.push(`shares: you typed ${intended.amount}, the device was asked for ${receipt.amount}`);
     this.#store.put({ id, createdAt: new Date(this.#now()).toISOString(), attack, intended, receipt, differs });
-    return { id, decision: receipt.decision, reason: receipt.reason, seq: receipt.seq, differs, signed: { to: receipt.to, amount: receipt.amount, name: this.#name(receipt.to) } };
+    return { id, decision: receipt.decision, reason: receipt.reason, seq: receipt.seq, ms: this.#device.signingMs, differs, signed: { to: receipt.to, amount: receipt.amount, name: this.#name(receipt.to) } };
   }
 
   // Submits an approved transfer. The attack "after" swaps the receiver here, once the signature

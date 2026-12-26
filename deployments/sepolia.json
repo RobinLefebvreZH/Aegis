@@ -1,0 +1,7 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "contracts": {
+    "aegisRegister": "0x3b30b9608ee39299f448ebfbbe948361b8712c07"
+  }
+}

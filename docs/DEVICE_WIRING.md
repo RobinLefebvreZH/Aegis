@@ -20,9 +20,5 @@
 | Touch | T_IRQ | GP22 | 29 |
 | Approve | one leg / other leg | GP14 / GND | 19 / 18 |
 | Reject | one leg / other leg | GP13 / GND | 17 / 13 |
-| ESP32 (not used) | VIN | VBUS | 40 |
-| ESP32 (not used) | GND | GND | 8 |
-| ESP32 (not used) | D16 | GP4 | 6 |
-| ESP32 (not used) | D17 | GP5 | 7 |
 
-Never connect the ESP32's own USB while its VIN is wired to the Pico: two 5 V supplies would meet. The screen, touch and button wiring was tested on the real boards on 25 December 2026 with `firmware/wiring_test.py`. The ESP32 was wired during the pilot, but the firmware does not address it and AEGIS works without it. The touch layer is not used to approve anything.
+The screen, touch and button wiring was tested on the real boards on 25 December 2026 with `firmware/wiring_test.py`. The touch layer is not used to approve anything.

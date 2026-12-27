@@ -28,7 +28,7 @@ A working proof of concept on Ethereum Sepolia with real hardware, then hardenin
 - `app/`: a local interface (Node.js, no framework, no npm dependency), with a simulated attack on the computer.
 - `src/receipts.js`: checks the signed receipts without the device.
 - `test/`: tests of the firmware, the contract, the receipts and the interface, and an end-to-end test of all of them together.
-- `hardware/`: print files and CAD of the case. **Not ready to print**, see [hardware/README.md](hardware/README.md).
+- `hardware/`: print files of an earlier case. **None fits the current device yet**, see [hardware/README.md](hardware/README.md).
 
 ## The attack you can try
 
@@ -59,7 +59,7 @@ src/                  receipt checks and simulated attacks
 app/                  local interface and USB link
 test/                 js, foundry, firmware and e2e tests
 deployments/          address of the Sepolia deployment, written on first start
-hardware/             case: print files and CAD
+hardware/             print files of an earlier case
 docs/                 architecture, legal basis, sources, threat model, open questions, pilot plan
 ```
 
